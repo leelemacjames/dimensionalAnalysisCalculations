@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimensional Analysis: Schwarzschild & Quantum Scales</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        h1 { font-size: 2.5em; color: #2c3e50; margin-bottom: 10px; text-align: center; border-bottom: 3px solid #3498db; padding-bottom: 20px; }
+        h2 { font-size: 1.8em; color: #2980b9; margin: 40px 0 20px 0; border-left: 5px solid #3498db; padding-left: 15px; }
+        h3 { font-size: 1.4em; color: #34495e; margin-bottom: 15px; }
+        p { margin: 15px 0; text-align: justify; }
+        .preamble-box { background: #f8f9fa; border: 1px solid #dee2e6; padding: 25px; border-radius: 10px; margin-bottom: 40px; }
+        .challenge-box { background: #ffffff; border: 2px solid #e1e8ed; padding: 30px; border-radius: 12px; margin: 30px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .reveal-btn { background: #3498db; color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-size: 1em; margin-top: 15px; transition: 0.3s; }
+        .reveal-btn:hover { background: #2980b9; }
+        .solution { display: none; margin-top: 25px; padding: 25px; background: #e8f5e9; border-left: 5px solid #27ae60; border-radius: 5px; }
+        .formula-block { background: #34495e; color: white; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; font-size: 1.1em; overflow-x: auto; }
+        ul { margin-left: 30px; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="https://leelemacjames.github.io/dimensionalAnalysis/" class="back-link">← Back to Main Theory</a>
+    <h1>Dimensional Foundations</h1>
+    
+    <div class="preamble-box">
+        <h2>Warm-up: The Physical Grammar</h2>
+        
+        <h3>1. The Schwarzschild Limit</h3>
+        <p>In Newtonian mechanics, the escape velocity \(v_e\) is given by \(\sqrt{2GM/R}\). A "black hole" can be conceptualized as an object where the gravity is so intense that the escape velocity equals the speed of light \(c\). By setting \(v_e = c\), we can predict a radius where light itself is trapped.</p>
+
+        <h3>2. The Compton Scale</h3>
+        <p>The **Compton Wavelength** (\(\lambda_c\)) represents the scale at which quantum mechanics becomes inseparable from special relativity. It is the wavelength of a photon whose energy is equal to the rest mass of a particle: \(E = mc^2 = h\nu\). Dimensions:
+            <ul>
+                <li><strong>Planck's Constant (\(\hbar\)):</strong> \(ML^2T^{-1}\)</li>
+                <li><strong>Speed of Light (\(c\)):</strong> \(LT^{-1}\)</li>
+            </ul>
+        </p>
+
+        <h3>3. Pressure vs. Energy Density</h3>
+        <p>Before looking at Energy Density, observe the progression of "intensiveness":
+            <ul>
+                <li><strong>Force vs. Mass:</strong> Force is mass accelerated through space (\(F = ma\)), giving it dimensions \(MLT^{-2}\).</li>
+                <li><strong>Pressure (\(P\)):</strong> Force applied over an area (\(F/A\)). Dimensions: \(ML^{-1}T^{-2}\).</li>
+                <li><strong>Energy Density (\(u\)):</strong> Total energy per unit volume (\(E/V\)).</li>
+                <li><strong>Specific Energy:</strong> Energy per unit <em>mass</em> (\(E/m\)). Note its units (\(L^2T^{-2}\))—it lacks the mass component found in Pressure.</li>
+            </ul>
+        </p>
+    </div>
+
+    <hr>
+
+    <h2>Interactive Challenges</h2>
+
+    <div class="challenge-box">
+        <h3>Challenge 1: The Schwarzschild Radius</h3>
+        <p>Using the constants \(G\) (\(L^3 M^{-1} T^{-2}\)), \(M\) (\(M\)), and \(c\) (\(L T^{-1}\)), derive the functional form for the radius \(R_s\).</p>
+        <button class="reveal-btn" onclick="toggleSolution('sol1')">Reveal Derivation</button>
+        <div id="sol1" class="solution">
+            <p><strong>The Ansatz:</strong> \(R_s \propto G^a M^b c^c\)</p>
+            <div class="formula-block">
+                $$[L] = [L^3 M^{-1} T^{-2}]^a \times [M]^b \times [L T^{-1}]^c$$
+            </div>
+            <p><strong>Solving the Exponents:</strong></p>
+            <ul>
+                <li>Mass: \(0 = -a + b \implies a = b\)</li>
+                <li>Time: \(0 = -2a - c \implies c = -2a\)</li>
+                <li>Length: \(1 = 3a + c \implies 1 = 3a - 2a \implies a = 1\)</li>
+            </ul>
+            <p>Resulting in \(a=1, b=1, c=-2\):</p>
+            <div class="formula-block">
+                $$R_s \sim \frac{GM}{c^2}$$
+            </div>
+        </div>
+    </div>
+
+    <div class="challenge-box">
+        <h3>Challenge 2: Pressure vs. Energy Density</h3>
+        <p>Prove that Pressure and Energy Density are dimensionally identical.</p>
+        <button class="reveal-btn" onclick="toggleSolution('sol2')">Reveal Solution</button>
+        <div id="sol2" class="solution">
+            <p><strong>Pressure:</strong> \(\frac{[Force]}{[Area]} = \frac{MLT^{-2}}{L^2} = ML^{-1}T^{-2}\)</p>
+            <p><strong>Energy Density:</strong> \(\frac{[Energy]}{[Volume]} = \frac{ML^2T^{-2}}{L^3} = ML^{-1}T^{-2}\)</p>
+            <p>They are identical. This is why \(PV\) has units of Joules!</p>
+        </div>
+    </div>
+
+    <div class="challenge-box">
+        <h3>Challenge 3: The Scale of Quantum Gravity</h3>
+        <p>Find the <strong>Planck Mass</strong> (\(m_p\)): where the Compton Wavelength meets the Schwarzschild Radius.</p>
+        <p><strong>Variables:</strong> \(\hbar\) (\(ML^2T^{-1}\)), \(G\) (\(L^3M^{-1}T^{-2}\)), and \(c\) (\(LT^{-1}\)).</p>
+        <button class="reveal-btn" onclick="toggleSolution('sol3')">Reveal Solution</button>
+        <div id="sol3" class="solution">
+            <div class="formula-block">
+                $$m_p = \sqrt{\frac{\hbar c}{G}}$$
+            </div>
+            <p>This mass (\(\approx 2.17 \times 10^{-8}\) kg) is the threshold where our current understanding of space-time breaks down.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleSolution(id) {
+        const sol = document.getElementById(id);
+        sol.style.display = (sol.style.display === 'block') ? 'none' : 'block';
+    }
+</script>
+
+</body>
+</html>
